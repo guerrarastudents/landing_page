@@ -1,0 +1,26 @@
+---
+interface Props {
+  size?: number;
+  class?: string;
+  color?: string;
+}
+
+const { size = 20, class: className, color = "var(--gold)" } = Astro.props;
+---
+
+<svg
+  class={className}
+  width={size}
+  height={size}
+  viewBox="0 0 100 100"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="6"
+  style={`color:${color}`}
+  aria-hidden="true"
+>
+  <circle cx="50" cy="22" r="19" />
+  <circle cx="78" cy="50" r="19" />
+  <circle cx="50" cy="78" r="19" />
+  <circle cx="22" cy="50" r="19" />
+</svg>

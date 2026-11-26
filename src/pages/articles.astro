@@ -1,0 +1,105 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Flower from "../components/Flower.astro";
+---
+
+<Layout
+  title="المقالات — قريبًا | مؤسسة الطلبة الجامعيين القراريين"
+  description="نعمل على إعداد مقالات معرفية ومهارية لطلبة القرارة."
+  noindex
+>
+  <Header />
+  <main id="main" class="coming">
+    <div class="lattice lattice--coming" aria-hidden="true"></div>
+    <div class="container coming__inner">
+      <Flower class="coming__mark" size={40} />
+      <p class="coming__eyebrow">المدونة</p>
+      <h1>المقالات</h1>
+      <span class="rule coming__rule"></span>
+      <p class="coming__soon">قريبًا</p>
+      <p class="coming__text">
+        نعمل على إعداد مقالات معرفية ومهارية لطلبة القرارة. عد قريبًا لاكتشافها.
+      </p>
+      <a class="btn btn--primary" href="/">العودة للرئيسية</a>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .coming {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    min-height: 68vh;
+    padding-block: 96px;
+    background: var(--tint);
+  }
+
+  .coming__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .coming__mark {
+    margin-bottom: 18px;
+    color: var(--gold);
+  }
+
+  .coming__eyebrow {
+    font-family: var(--font-semibold);
+    font-size: 16px;
+    color: var(--blue);
+  }
+
+  .coming h1 {
+    margin-top: 8px;
+    font-family: var(--font-bold);
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    color: var(--blue);
+  }
+
+  .coming__rule {
+    margin: 14px auto 26px;
+  }
+
+  .coming__soon {
+    font-family: var(--font-bold);
+    font-size: clamp(3rem, 8vw, 5rem);
+    line-height: 1;
+    color: var(--blue);
+  }
+
+  .coming__text {
+    max-width: 520px;
+    margin-top: 18px;
+    font-size: 18px;
+    line-height: 1.7;
+    color: rgba(39, 36, 37, 0.84);
+  }
+
+  .coming .btn {
+    margin-top: 28px;
+  }
+
+  .lattice--coming {
+    left: -140px;
+    bottom: -120px;
+    width: 460px;
+    height: 420px;
+    opacity: 0.18;
+  }
+
+  @media (max-width: 640px) {
+    .coming {
+      padding-block: 72px;
+    }
+  }
+</style>

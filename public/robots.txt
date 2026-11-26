@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /articles
+
+Sitemap: https://talaba.org/sitemap-index.xml

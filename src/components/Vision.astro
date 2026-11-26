@@ -1,0 +1,191 @@
+---
+import Flower from "./Flower.astro";
+import { vision } from "../data/content";
+---
+
+<section class="section vision" id="vision">
+  <div class="container vision__grid">
+    <div class="vision__copy reveal">
+      <div class="section-head">
+        <h2>{vision.heading} <span class="num">{vision.year}</span></h2>
+        <span class="rule"></span>
+        <p>{vision.intro}</p>
+      </div>
+      <div class="pillars">
+        {
+          vision.pillars.map((pillar) => (
+            <article class="pillar">
+              <Flower class="pillar__mark" size={20} />
+              <h3>{pillar.title}</h3>
+              <p>{pillar.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+    <div class="vision-card reveal">
+      <div class="lattice lattice--card lattice--white" aria-hidden="true"></div>
+      <p class="vision-card__label">{vision.cardLabel}</p>
+      <div class="vision-card__metrics">
+        {
+          vision.metrics.map((metric, index) => (
+            <>
+              {index > 0 && <span class="vision-card__divider"></span>}
+              <div class="vision-card__metric">
+                <span class:list={["vision-card__value", "num", { "vision-card__value--gold": metric.gold }]}>
+                  {metric.value}
+                </span>
+                <span class="vision-card__caption">{metric.label}</span>
+              </div>
+            </>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .vision {
+    background: var(--white);
+  }
+
+  .vision__grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  .vision .section-head {
+    margin-bottom: 36px;
+  }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .pillar {
+    padding: 20px;
+    border-radius: 14px;
+    background: var(--tint);
+  }
+
+  .pillar__mark {
+    color: var(--gold);
+  }
+
+  .pillar h3 {
+    margin-top: 12px;
+    font-family: var(--font-bold);
+    font-size: 20px;
+    color: var(--blue);
+  }
+
+  .pillar p {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(39, 36, 37, 0.84);
+  }
+
+  .vision-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 420px;
+    padding: 36px 32px;
+    border-radius: 20px;
+    background: var(--blue);
+    color: var(--white);
+  }
+
+  .lattice--card {
+    left: -80px;
+    bottom: -80px;
+    width: 320px;
+    height: 320px;
+    opacity: 0.14;
+  }
+
+  .vision-card__label {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    font-family: var(--font-semibold);
+    font-size: 18px;
+    color: var(--gold);
+  }
+
+  .vision-card__metrics {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .vision-card__metric {
+    flex: 1;
+    text-align: center;
+  }
+
+  .vision-card__value {
+    display: block;
+    font-size: clamp(3.5rem, 5vw, 4.75rem);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--white);
+  }
+
+  .vision-card__value--gold {
+    color: var(--gold);
+  }
+
+  .vision-card__caption {
+    display: block;
+    margin-top: 14px;
+    font-family: var(--font-medium);
+    font-size: 20px;
+    color: var(--white);
+  }
+
+  .vision-card__divider {
+    width: 1px;
+    height: 220px;
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  @media (max-width: 1024px) {
+    .vision__grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .pillars {
+      grid-template-columns: 1fr;
+    }
+
+    .vision-card {
+      min-height: 340px;
+      padding: 28px 20px;
+    }
+
+    .vision-card__metrics {
+      margin-top: 36px;
+    }
+
+    .vision-card__divider {
+      height: 160px;
+    }
+
+    .vision-card__caption {
+      font-size: 17px;
+    }
+  }
+</style>

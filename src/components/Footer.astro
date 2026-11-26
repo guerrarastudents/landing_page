@@ -1,0 +1,117 @@
+---
+import Flower from "./Flower.astro";
+import { site } from "../data/content";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="lattice lattice--footer" aria-hidden="true"></div>
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <img src="/logo/horizontal-white.svg" alt={site.name} width="170" height="93" />
+      <span>{site.name}</span>
+    </div>
+    <nav class="footer__social" aria-label="مواقع التواصل الاجتماعي">
+      {
+        site.socials.map((social) => (
+          <a class="social" href={social.href} target="_blank" rel="noopener">
+            <Flower size={14} />
+            <span>{social.label}</span>
+          </a>
+        ))
+      }
+    </nav>
+    <p class="footer__copyright">© {year} {site.name} — جميع الحقوق محفوظة</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+    overflow: hidden;
+    padding-block: 64px 32px;
+    background: var(--deep);
+    color: var(--white);
+  }
+
+  .footer__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .footer__brand {
+    align-self: flex-start;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .footer__brand img {
+    width: 170px;
+    height: auto;
+  }
+
+  .footer__brand span {
+    font-family: var(--font-medium);
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .footer__social {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .social {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    border-radius: 999px;
+    font-family: var(--font-medium);
+    font-size: 16px;
+    color: var(--white);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .social:hover {
+    border-color: var(--gold);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .social :global(svg) {
+    color: var(--gold);
+  }
+
+  .footer__copyright {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.78);
+    text-align: center;
+  }
+
+  @media (max-width: 760px) {
+    .footer {
+      padding-block: 52px 28px;
+    }
+
+    .footer__brand {
+      align-self: center;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .footer__brand img {
+      width: 140px;
+    }
+  }
+</style>

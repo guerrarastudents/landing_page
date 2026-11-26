@@ -1,0 +1,28 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Stats from "../components/Stats.astro";
+import About from "../components/About.astro";
+import Vision from "../components/Vision.astro";
+import Partners from "../components/Partners.astro";
+import Join from "../components/Join.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../data/content";
+---
+
+<Layout
+  title={`${site.name} — نصنع قادة الغد`}
+  description={site.description}
+>
+  <Header />
+  <main id="main">
+    <Hero />
+    <Stats />
+    <About />
+    <Vision />
+    <Partners />
+    <Join />
+  </main>
+  <Footer />
+</Layout>

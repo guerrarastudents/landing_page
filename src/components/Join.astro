@@ -1,0 +1,71 @@
+---
+import Arrow from "./Arrow.astro";
+import { join, site } from "../data/content";
+---
+
+<section class="join">
+  <div class="lattice lattice--join" aria-hidden="true"></div>
+  <Arrow class="join__arrow" size={110} />
+  <div class="container join__inner reveal">
+    <h2>{join.title}</h2>
+    <p>{join.lead}</p>
+    <a class="btn btn--white" href={site.appUrl} target="_blank" rel="noopener">
+      {join.cta}
+    </a>
+  </div>
+</section>
+
+<style>
+  .join {
+    position: relative;
+    overflow: hidden;
+    padding-block: 88px;
+    background: var(--blue);
+    color: var(--white);
+    text-align: center;
+  }
+
+  .join__inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .join h2 {
+    margin-bottom: 16px;
+    font-family: var(--font-bold);
+    font-size: clamp(2rem, 3.4vw, 2.75rem);
+    line-height: 1.3;
+  }
+
+  .join p {
+    max-width: 680px;
+    margin: 0 auto 32px;
+    font-size: 20px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .join__arrow {
+    position: absolute;
+    top: 60px;
+    right: 80px;
+    color: var(--gold);
+    opacity: 0.5;
+  }
+
+  @media (max-width: 900px) {
+    .join {
+      padding-block: 72px;
+    }
+
+    .join__arrow {
+      display: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .join p {
+      font-size: 18px;
+    }
+  }
+</style>

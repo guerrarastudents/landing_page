@@ -1,0 +1,111 @@
+---
+import { site } from "../data/content";
+---
+
+<section class="hero" id="top">
+  <div class="lattice lattice--hero" aria-hidden="true"></div>
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <p class="hero__eyebrow">{site.name}</p>
+      <h1>نصنع قادة الغد، ونبني مجتمعًا واعيًا منتميًا</h1>
+      <p class="hero__lead">
+        مؤسسة طلابية جامعية تمكّن الطالب عبر الوعي والانتماء والتميز والإبداع والعطاء.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--white" href={site.appUrl} target="_blank" rel="noopener">
+          انضم إلينا
+        </a>
+        <a class="btn btn--outline" href="#about">تعرّف علينا</a>
+      </div>
+    </div>
+    <div class="hero__art">
+      <img src="/logo/icon-white.svg" alt="" width="300" height="320" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--blue);
+    color: var(--white);
+  }
+
+  .hero__inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 56px;
+    align-items: center;
+    min-height: 640px;
+    padding-block: 96px;
+  }
+
+  .hero__copy {
+    text-align: start;
+  }
+
+  .hero__eyebrow {
+    margin-bottom: 18px;
+    font-family: var(--font-semibold);
+    font-size: 20px;
+    color: var(--gold);
+  }
+
+  .hero h1 {
+    margin-bottom: 26px;
+    font-family: var(--font-bold);
+    font-size: clamp(2.4rem, 4.6vw, 3.75rem);
+    line-height: 1.22;
+  }
+
+  .hero__lead {
+    max-width: 720px;
+    margin-bottom: 40px;
+    font-size: clamp(1.1rem, 1.6vw, 1.5rem);
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .hero__art {
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero__art img {
+    width: min(320px, 80%);
+    height: auto;
+    filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.22));
+  }
+
+  @media (max-width: 900px) {
+    .hero__inner {
+      grid-template-columns: 1fr;
+      min-height: auto;
+      padding-block: 72px;
+      gap: 36px;
+    }
+
+    .hero__art {
+      order: -1;
+    }
+
+    .hero__art img {
+      width: 180px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .hero__actions .btn {
+      width: 100%;
+    }
+  }
+</style>

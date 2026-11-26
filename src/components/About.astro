@@ -1,0 +1,143 @@
+---
+import Flower from "./Flower.astro";
+import { about } from "../data/content";
+---
+
+<section class="section about" id="about">
+  <div class="container about__grid">
+    <div class="about__copy reveal">
+      <div class="section-head">
+        <h2>{about.heading}</h2>
+        <span class="rule"></span>
+        <p>{about.intro}</p>
+      </div>
+      <p class="about__body">{about.body}</p>
+      <div class="chips">
+        {about.values.map((value) => <span class="chip">{value}</span>)}
+      </div>
+    </div>
+    <aside class="gov-card reveal">
+      <div class="gov-card__head">
+        <h3>{about.governance.title}</h3>
+        <Flower class="gov-card__mark" size={26} />
+      </div>
+      <span class="gov-card__rule"></span>
+      <p>{about.governance.intro}</p>
+      {
+        about.governance.items.map((item) => (
+          <div class="gov-card__item">
+            <h4>{item.title}</h4>
+            <p>{item.body}</p>
+          </div>
+        ))
+      }
+    </aside>
+  </div>
+</section>
+
+<style>
+  .about {
+    background: var(--tint);
+  }
+
+  .about__grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  .about .section-head {
+    margin-bottom: 22px;
+  }
+
+  .about__body {
+    font-size: 18px;
+    line-height: 1.7;
+    color: rgba(39, 36, 37, 0.84);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .chip {
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--blue);
+    font-family: var(--font-semibold);
+    font-size: 17px;
+    line-height: 1.4;
+  }
+
+  .gov-card {
+    padding: 36px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--white);
+  }
+
+  .gov-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .gov-card h3 {
+    font-family: var(--font-bold);
+    font-size: 26px;
+    color: var(--blue);
+  }
+
+  .gov-card__mark {
+    flex: none;
+    color: var(--gold);
+  }
+
+  .gov-card__rule {
+    display: block;
+    width: 60px;
+    height: 4px;
+    margin-top: 12px;
+    background: var(--gold);
+  }
+
+  .gov-card p {
+    margin-top: 16px;
+    font-size: 18px;
+    line-height: 1.7;
+    color: rgba(39, 36, 37, 0.84);
+  }
+
+  .gov-card__item {
+    margin-top: 26px;
+  }
+
+  .gov-card__item h4 {
+    font-family: var(--font-semibold);
+    font-size: 18px;
+    color: var(--blue);
+  }
+
+  .gov-card__item p {
+    margin-top: 6px;
+    font-size: 16px;
+    color: var(--grey);
+  }
+
+  @media (max-width: 900px) {
+    .about__grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .gov-card {
+      padding: 28px;
+    }
+  }
+</style>

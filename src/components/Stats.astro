@@ -1,0 +1,170 @@
+---
+import { season, stats } from "../data/content";
+---
+
+<section class="stats" id="numbers">
+  <div class="stats__rule"></div>
+  <div class="container">
+    <p class="stats__season">{season}</p>
+    <div class="stats__grid">
+      {
+        stats.map((stat) => (
+          <article class="stat" data-tone={stat.tone}>
+            <span class="stat__value num">{stat.value}</span>
+            <span class="stat__label">{stat.label}</span>
+            <span class="stat__status">{stat.status}</span>
+            <span class="stat__bar">
+              <span style={`width:${stat.percent}%`}></span>
+            </span>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .stats {
+    position: relative;
+    background: var(--white);
+  }
+
+  .stats__rule {
+    height: 4px;
+    background: var(--gold);
+  }
+
+  .stats__season {
+    width: max-content;
+    margin: 30px auto 0;
+    padding: 8px 24px;
+    border-radius: 999px;
+    background: var(--blue);
+    color: var(--white);
+    font-family: var(--font-semibold);
+    font-size: 17px;
+  }
+
+  .stats__grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding-block: 30px 44px;
+  }
+
+  .stat {
+    padding-inline: 28px;
+    border-inline-start: 1px solid rgba(39, 36, 37, 0.12);
+    text-align: center;
+  }
+
+  .stat:first-child {
+    border-inline-start: 0;
+  }
+
+  .stat__value {
+    display: block;
+    font-size: clamp(2.5rem, 3.6vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--blue);
+  }
+
+  .stat__label {
+    display: block;
+    margin-top: 8px;
+    font-family: var(--font-medium);
+    font-size: 17px;
+    color: var(--ink);
+  }
+
+  .stat__status {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-family: var(--font-semibold);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .stat__bar {
+    display: block;
+    height: 6px;
+    margin-top: 16px;
+    border-radius: 999px;
+    background: var(--tint);
+    overflow: hidden;
+  }
+
+  .stat__bar span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+  }
+
+  .stat[data-tone="progress"] .stat__status {
+    background: var(--tint);
+    color: var(--blue);
+  }
+
+  .stat[data-tone="progress"] .stat__bar span {
+    background: var(--blue);
+  }
+
+  .stat[data-tone="start"] .stat__status {
+    background: #f1f1f1;
+    color: #54575a;
+  }
+
+  .stat[data-tone="start"] .stat__bar span {
+    background: var(--grey);
+  }
+
+  .stat[data-tone="done"] .stat__status {
+    background: #e4f3ec;
+    color: #2d5a27;
+  }
+
+  .stat[data-tone="done"] .stat__bar span {
+    background: var(--emerald);
+  }
+
+  .stat[data-tone="near"] .stat__status {
+    background: #fdeedc;
+    color: #a65300;
+  }
+
+  .stat[data-tone="near"] .stat__bar span {
+    background: var(--orange);
+  }
+
+  @media (max-width: 1100px) {
+    .stats__grid {
+      grid-template-columns: repeat(3, 1fr);
+      row-gap: 36px;
+      padding-block: 30px 48px;
+    }
+
+    .stat:nth-child(3n + 1) {
+      border-inline-start: 0;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .stats__grid {
+      grid-template-columns: 1fr;
+      row-gap: 0;
+      padding-block: 24px 8px;
+    }
+
+    .stat {
+      border-inline-start: 0;
+      border-top: 1px solid rgba(39, 36, 37, 0.12);
+      padding-block: 24px;
+    }
+
+    .stat:first-child {
+      border-top: 0;
+    }
+  }
+</style>
