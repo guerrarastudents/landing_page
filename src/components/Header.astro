@@ -8,7 +8,7 @@ const current = path === "/" ? "/" : path.startsWith("/articles") ? "/articles" 
 <header class="site-header">
   <div class="container site-header__bar">
     <a class="site-header__brand" href="/" aria-label={site.shortName}>
-      <img src="/logo/horizontal.svg" alt={site.shortName} width="103" height="56" />
+      <img src="/logo/horizontal.svg" alt={site.shortName} width="176" height="96" />
     </a>
     <nav class="site-header__nav" id="site-nav" data-nav aria-label="التنقل الرئيسي">
       {
@@ -79,12 +79,12 @@ const current = path === "/" ? "/" : path.startsWith("/articles") ? "/articles" 
     display: flex;
     align-items: center;
     gap: 32px;
-    height: 88px;
+    height: 112px;
   }
 
   .site-header__brand img {
-    height: 56px;
-    width: auto;
+    height: auto;
+    width: 176px;
   }
 
   .site-header__nav {
@@ -174,17 +174,17 @@ const current = path === "/" ? "/" : path.startsWith("/articles") ? "/articles" 
 
   @media (max-width: 960px) {
     .site-header__bar {
-      height: 76px;
+      height: 88px;
       gap: 16px;
     }
 
     .site-header__brand img {
-      height: 46px;
+      width: 128px;
     }
 
     .site-header__nav {
       position: absolute;
-      top: 76px;
+      top: 88px;
       left: 0;
       right: 0;
       display: none;

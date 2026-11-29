@@ -1,5 +1,5 @@
 ---
-import Flower from "./Flower.astro";
+import SocialIcon from "./SocialIcon.astro";
 import { site } from "../data/content";
 
 const year = new Date().getFullYear();
@@ -16,7 +16,7 @@ const year = new Date().getFullYear();
       {
         site.socials.map((social) => (
           <a class="social" href={social.href} target="_blank" rel="noopener">
-            <Flower size={14} />
+            <SocialIcon platform={social.platform} size={18} />
             <span>{social.label}</span>
           </a>
         ))

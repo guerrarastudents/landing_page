@@ -1,9 +1,25 @@
 ---
+import { Image } from "astro:assets";
+import heroBg from "../assets/hero.jpg";
 import { site } from "../data/content";
 ---
 
 <section class="hero" id="top">
+  <Image
+    src={heroBg}
+    alt=""
+    class="hero__bg"
+    widths={[640, 960, 1280, 1600, 2048]}
+    sizes="100vw"
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+  />
+  <div class="hero__scrim" aria-hidden="true"></div>
   <div class="lattice lattice--hero" aria-hidden="true"></div>
+  <div class="hero__art">
+    <img src="/logo/icon-white.svg" alt="" width="112" height="119" />
+  </div>
   <div class="container hero__inner">
     <div class="hero__copy">
       <p class="hero__eyebrow">{site.name}</p>
@@ -18,23 +34,58 @@ import { site } from "../data/content";
         <a class="btn btn--outline" href="#about">تعرّف علينا</a>
       </div>
     </div>
-    <div class="hero__art">
-      <img src="/logo/icon-white.svg" alt="" width="300" height="320" />
-    </div>
   </div>
 </section>
 
 <style>
   .hero {
     position: relative;
+    isolation: isolate;
     overflow: hidden;
-    background: var(--blue);
+    background: var(--deep);
     color: var(--white);
+  }
+
+  .hero__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: auto;
+    z-index: 0;
+    width: 52%;
+    max-width: none;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 22%;
+    filter: blur(7px);
+    transform: scale(1.05);
+    -webkit-mask-image: linear-gradient(to right, #000 62%, transparent 92%);
+    mask-image: linear-gradient(to right, #000 62%, transparent 92%);
+  }
+
+  .hero__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      linear-gradient(135deg, rgba(22, 48, 140, 0.5) 0%, rgba(22, 48, 140, 0) 26%),
+      linear-gradient(to top, rgba(22, 48, 140, 0.5), rgba(22, 48, 140, 0) 48%),
+      linear-gradient(
+        to left,
+        rgba(27, 59, 175, 0.16) 0%,
+        rgba(27, 59, 175, 0.3) 58%,
+        rgba(27, 59, 175, 0.12) 100%
+      );
+  }
+
+  .lattice--hero {
+    z-index: 2;
   }
 
   .hero__inner {
     position: relative;
-    z-index: 1;
+    z-index: 3;
     display: grid;
     grid-template-columns: 1.15fr 0.85fr;
     gap: 56px;
@@ -76,30 +127,57 @@ import { site } from "../data/content";
   }
 
   .hero__art {
-    display: flex;
-    justify-content: center;
+    position: absolute;
+    top: clamp(24px, 3.2vw, 44px);
+    left: clamp(24px, 3.2vw, 44px);
+    z-index: 3;
   }
 
   .hero__art img {
-    width: min(320px, 80%);
+    width: clamp(88px, 8vw, 118px);
     height: auto;
-    filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.22));
+    filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.3));
   }
 
   @media (max-width: 900px) {
+    .hero__bg {
+      left: 0;
+      width: 100%;
+      object-position: 50% 16%;
+      -webkit-mask-image: linear-gradient(to bottom, #000 34%, transparent 68%);
+      mask-image: linear-gradient(to bottom, #000 34%, transparent 68%);
+    }
+
+    .hero__scrim {
+      background:
+        radial-gradient(
+          circle at 18% 9%,
+          rgba(22, 48, 140, 0.72) 0%,
+          rgba(22, 48, 140, 0) 26%
+        ),
+        linear-gradient(
+          to bottom,
+          rgba(22, 48, 140, 0.5) 0%,
+          rgba(22, 48, 140, 0.72) 22%,
+          rgba(22, 48, 140, 0.95) 55%,
+          rgba(22, 48, 140, 1) 100%
+        );
+    }
+
     .hero__inner {
       grid-template-columns: 1fr;
       min-height: auto;
-      padding-block: 72px;
+      padding-block: 200px 72px;
       gap: 36px;
     }
 
     .hero__art {
-      order: -1;
+      top: 20px;
+      left: 20px;
     }
 
     .hero__art img {
-      width: 180px;
+      width: 64px;
     }
   }
 

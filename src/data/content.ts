@@ -6,10 +6,10 @@ export const site = {
   description:
     "مؤسسة طلابية جامعية تمكّن الطالب عبر الوعي والانتماء والتميز والإبداع والعطاء.",
   socials: [
-    { label: "فيسبوك", href: "https://facebook.com/guerrarastudents" },
-    { label: "إنستغرام", href: "https://instagram.com/guerrara_students" },
-    { label: "تيليجرام", href: "https://t.me/guerrarstudents" },
-  ],
+    { label: "فيسبوك", platform: "facebook", href: "https://facebook.com/guerrarastudents" },
+    { label: "إنستغرام", platform: "instagram", href: "https://instagram.com/guerrara_students" },
+    { label: "تيليجرام", platform: "telegram", href: "https://t.me/guerrarstudents" },
+  ] as const,
 };
 
 export const nav = [
